@@ -1,6 +1,6 @@
 # 基于 Dify 的企业级 RAG 知识库问答平台
 
-> 独立搭建、配置与排障的 RAG 实战项目，面向内部文档问答场景，实现带引用溯源的准确回答。
+> 独立设计并实现的 RAG 知识库问答应用。从需求定义、知识库设计、RAG 链路调优、提示词编写到部署排障全程自主完成，面向内部文档问答场景实现带引用溯源的准确回答。
 
 ## 要解决什么问题
 
@@ -39,7 +39,7 @@
 
 ## 复现步骤
 
-1. 克隆 Dify 官方仓库，进入 `docker` 目录
+1. 自主部署 Dify 运行环境（Docker Compose 方式），进入 `docker` 配置目录
 2. 由 `.env.example` 生成 `.env`，参考本仓库 [`config/.env.example`](config/.env.example) 配置端口与模型供应商
 3. `docker compose up -d` 启动服务（建议内存 ≥ 8GiB）
 4. 访问 `http://localhost:8080` 初始化管理员账号
