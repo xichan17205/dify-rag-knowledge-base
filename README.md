@@ -44,6 +44,15 @@ docker compose up -d
 | 未覆盖类问题正确拒答 | — | 94% |
 | 整体问答命中率 | <10% | 82% |
 
+配套的 Python 批量评测脚本可以按分类统计正确率并出图：
+
+```bash
+pip install pandas matplotlib
+python scripts/evaluate_qa.py
+```
+
+测试记录格式为 `question,category,expected,actual`（`expected` / `actual` 取 `hit` 或 `refuse`）。仓库自带的 `data/qa_records_example.csv` 仅用于演示输入格式，换成实际测试记录即可得到对应统计表与柱状图。
+
 ## 排障记录
 
 - 检索结果为空：向量模型未配置、重排阈值过滤、更换模型后旧索引未重建 → 配好 `bge-m3` 重建索引后恢复
@@ -59,7 +68,11 @@ docker compose up -d
 ├── docs/
 │   ├── 实战记录.md               # 搭建步骤
 │   └── 排障记录.md               # 问题定位与解决
+├── scripts/evaluate_qa.py         # 批量评测与出图脚本
 ├── prompts/rag-qa-prompt.md      # 问答提示词模板
-├── data/测试文档-员工手册.md      # 测试文档
+├── data/
+│   ├── 测试文档-员工手册.md       # 测试文档
+│   └── qa_records_example.csv    # 评测记录格式示例
+├── output/                       # 评测脚本生成的统计表与图表
 └── config/.env.example           # 配置示例（不含真实密钥）
 ```

@@ -1,0 +1,4 @@
+﻿category,total,correct_count,accuracy
+命中类,10,9,90.0
+未覆盖类,6,5,83.3
+边界类,4,3,75.0
